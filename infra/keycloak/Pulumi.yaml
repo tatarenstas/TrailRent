@@ -1,0 +1,17 @@
+name: trailrent-keycloak
+runtime: dotnet
+description: TrailRent Lab 09 — Keycloak realm DevRealmDrivers (resource servers, scopes, roles, permission policies, clients, test users) as code.
+config:
+  keycloakUrl:
+    type: string
+    default: http://localhost:8080
+    description: Keycloak started by Platform.AppHost (AddKeycloak("keycloak", 8080)).
+  adminUsername:
+    type: string
+    default: admin
+  adminPassword:
+    type: string
+    description: Keycloak bootstrap admin password (Parameters:keycloak-admin-password of the AppHost). Set with --secret.
+  testUserPassword:
+    type: string
+    description: Initial TEMPORARY password of the test users. Set with --secret.

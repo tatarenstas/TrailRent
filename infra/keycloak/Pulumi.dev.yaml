@@ -1,0 +1,6 @@
+# Secrets are not committed. Before the first `pulumi up`:
+#   pulumi config set --secret adminPassword <keycloak-admin-password from the AppHost>
+#   pulumi config set --secret testUserPassword <initial password for alice / john.manager / bob / guest>
+config:
+  trailrent-keycloak:keycloakUrl: http://localhost:8080
+  trailrent-keycloak:adminUsername: admin

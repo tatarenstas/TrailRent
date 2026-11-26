@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Platform/">
+    <Project Path="Platform.AppHost/Platform.AppHost.csproj" />
+    <Project Path="Platform.ServiceDefaults/Platform.ServiceDefaults.csproj" />
+    <Project Path="Platform.ApiGateway/Platform.ApiGateway.csproj" />
+    <Project Path="Platform.Aggregator/Platform.Aggregator.csproj" />
+    <Project Path="Platform.IdentityServer/Platform.IdentityServer.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="Services/Auth/Auth.Api/Auth.Api.csproj" />
+    <Project Path="Services/Orders/Orders.Api/Orders.Api.csproj" />
+    <Project Path="Services/Catalog/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="Services/Payments/Payments.Api/Payments.Api.csproj" />
+  </Folder>
+  <Folder Name="/infra/">
+    <Project Path="infra/keycloak/TrailRent.Keycloak.csproj" />
+  </Folder>
+</Solution>

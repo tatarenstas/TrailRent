@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Aspire 9 AppHost SDK: no "aspire" workload needed, still targets net8.0. -->
+  <Sdk Name="Aspire.AppHost.Sdk" Version="13.6.5" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAspireHost>true</IsAspireHost>
+    <UserSecretsId>trailrent-lab09-apphost</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Keycloak" Version="13.6.5-preview.1.26559.7" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Services/Auth/Auth.Api/Auth.Api.csproj" />
+    <ProjectReference Include="../Services/Orders/Orders.Api/Orders.Api.csproj" />
+    <ProjectReference Include="../Services/Catalog/Catalog.Api/Catalog.Api.csproj" />
+    <ProjectReference Include="../Services/Payments/Payments.Api/Payments.Api.csproj" />
+    <ProjectReference Include="../Platform.IdentityServer/Platform.IdentityServer.csproj" />
+    <ProjectReference Include="../Platform.Aggregator/Platform.Aggregator.csproj" />
+    <ProjectReference Include="../Platform.ApiGateway/Platform.ApiGateway.csproj" />
+  </ItemGroup>
+</Project>

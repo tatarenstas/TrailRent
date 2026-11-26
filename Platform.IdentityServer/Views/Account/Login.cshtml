@@ -1,0 +1,19 @@
+@model LoginViewModel
+<h1>Вхід</h1>
+@if (Model.ClientName is not null)
+{
+    <p class="muted">Застосунок <strong>@Model.ClientName</strong> просить доступ до вашого облікового запису.</p>
+}
+<form asp-action="Login" method="post">
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div asp-validation-summary="All" class="error"></div>
+    <label asp-for="Username">Логін</label>
+    <input asp-for="Username" autofocus autocomplete="username" />
+    <label asp-for="Password">Пароль</label>
+    <input asp-for="Password" type="password" autocomplete="current-password" />
+    <label class="check"><input asp-for="RememberLogin" /> Запамʼятати мене</label>
+    <div class="actions">
+        <button class="primary" name="button" value="login">Увійти</button>
+        <button name="button" value="cancel">Скасувати</button>
+    </div>
+</form>

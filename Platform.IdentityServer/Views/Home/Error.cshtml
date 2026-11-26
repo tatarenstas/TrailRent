@@ -1,0 +1,9 @@
+@model ErrorViewModel
+<h1>Error</h1>
+<p class="error">Sorry, there was an error.</p>
+@if (Model.Error is not null)
+{
+    <p><strong>@Model.Error.Error</strong></p>
+    @if (Model.Error.ErrorDescription is not null) { <p>@Model.Error.ErrorDescription</p> }
+    @if (Model.Error.RequestId is not null) { <p class="muted">Request id: @Model.Error.RequestId</p> }
+}
