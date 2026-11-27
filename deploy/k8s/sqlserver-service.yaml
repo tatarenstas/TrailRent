@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlserver              # Server=sqlserver,1433 in ConnectionStrings__CatalogDb
+  labels: { app.kubernetes.io/part-of: trailrent }
+spec:
+  type: ClusterIP
+  selector:
+    app: sqlserver
+  ports:
+    - name: tds
+      port: 1433
+      targetPort: 1433

@@ -1,0 +1,33 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+  labels:
+    app: mongo
+spec:
+  minReadySeconds: 60
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      containers:
+      - name: mongo
+        image: docker.io/library/mongo:8.3
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: tcp
+          containerPort: 27017
+        envFrom:
+        - configMapRef:
+            name: mongo-env
+        - secretRef:
+            name: mongo-secrets
+      terminationGracePeriodSeconds: 180

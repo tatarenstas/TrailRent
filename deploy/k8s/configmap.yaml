@@ -1,0 +1,27 @@
+# Non-secret settings, passed to containers as environment variables (envFrom: configMapRef).
+# "__" is ":" in .NET configuration: services__catalog-api__http__0 -> services:catalog-api:http:0,
+# the same key Aspire used for service discovery in Lab 05, so the Gateway code does not change.
+# Values are Kubernetes Service DNS names (same namespace) — no IP addresses.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  labels: { app.kubernetes.io/part-of: trailrent }
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  services__catalog-api__http__0: "http://catalog-api"
+  services__orders-api__http__0: "http://orders-api"
+  services__reviews-api__http__0: "http://reviews-api"
+  services__aggregator__http__0: "http://aggregator"
+  Jwt__Issuer: "trailrent-auth"
+  Jwt__Audience: "trailrent-api"
+  Serilog__MinimumLevel__Default: "Information"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalog-config
+  labels: { app.kubernetes.io/part-of: trailrent }
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  Serilog__MinimumLevel__Default: "Information"

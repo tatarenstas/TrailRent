@@ -1,0 +1,8 @@
+bin/
+obj/
+.DS_Store
+# aspirate local state: holds the encrypted secret store and image settings
+Platform.AppHost/aspirate-state.json
+Platform.AppHost/aspirate-output/**/.*.secrets
+Platform.AppHost/.aspirate-password
+Platform.AppHost/manifest.json

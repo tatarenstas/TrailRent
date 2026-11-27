@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.DS_Store
+.git/
+.vs/
+.vscode/
+deploy/
+docs/
+Platform.AppHost/aspirate-output/

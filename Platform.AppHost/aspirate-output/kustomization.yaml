@@ -1,0 +1,15 @@
+resources:
+- sql
+- mongo
+- cache
+- messaging
+- catalog-api
+- orders-api
+- reviews-api
+- aggregator
+- gateway
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+

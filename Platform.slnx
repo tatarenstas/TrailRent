@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Platform/">
+    <Project Path="Platform.AppHost/Platform.AppHost.csproj" />
+    <Project Path="Platform.ServiceDefaults/Platform.ServiceDefaults.csproj" />
+    <Project Path="Platform.EventBus/Platform.EventBus.csproj" />
+    <Project Path="Platform.ApiGateway/Platform.ApiGateway.csproj" />
+    <Project Path="Platform.Aggregator/Platform.Aggregator.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="Services/Catalog/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="Services/Orders/Orders.Api/Orders.Api.csproj" />
+    <Project Path="Services/Reviews/Reviews.WebApi/Reviews.WebApi.csproj" />
+  </Folder>
+</Solution>

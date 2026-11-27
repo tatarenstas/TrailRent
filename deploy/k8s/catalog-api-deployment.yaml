@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-api
+  labels: { app: catalog-api, app.kubernetes.io/part-of: trailrent }
+spec:
+  replicas: 2                                  # Deployment keeps two pods running
+  selector:
+    matchLabels: { app: catalog-api }
+  template:
+    metadata:
+      labels: { app: catalog-api }             # the Service finds pods by this label
+    spec:
+      containers:
+        - name: catalog-api
+          image: catalog-api:v1                # docker build -t catalog-api:v1 -f Services/Catalog/Catalog.Api/Dockerfile .
+          imagePullPolicy: IfNotPresent        # local Docker Desktop image, no registry
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: catalog-config
+            - secretRef:
+                name: catalog-secrets          # ConnectionStrings__CatalogDb (kubectl create secret, see README.md)
+          livenessProbe:                       # Lab 07 /health/live: failure -> container restart
+            httpGet: { path: /health/live, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:                      # Lab 07 /health/ready (SQL Server): failure -> pod removed from the Service
+            httpGet: { path: /health/ready, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }

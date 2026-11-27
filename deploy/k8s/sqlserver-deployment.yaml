@@ -1,0 +1,37 @@
+# SQL Server for catalog-api in the manual deployment. Scale it to 0 to demonstrate readiness:
+#   kubectl scale deploy/sqlserver --replicas=0   -> catalog-api pods stay Running but become NotReady.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sqlserver
+  labels: { app: sqlserver, app.kubernetes.io/part-of: trailrent }
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: sqlserver }
+  template:
+    metadata:
+      labels: { app: sqlserver }
+    spec:
+      containers:
+        - name: sqlserver
+          image: mcr.microsoft.com/mssql/server:2022-latest   # amd64 image; Apple Silicon runs it through Rosetta
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: tds
+              containerPort: 1433
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+          envFrom:
+            - secretRef:
+                name: sqlserver-secrets        # MSSQL_SA_PASSWORD (kubectl create secret, see README.md)
+          readinessProbe:
+            tcpSocket: { port: 1433 }
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 200m, memory: 1Gi }
+            limits: { memory: 2Gi }
